@@ -5,7 +5,10 @@
  *          Để trống '' thì web chạy chế độ XEM THỬ với dữ liệu mẫu (không lưu vào Sheet).
  */
 window.APP_CONFIG = {
-  API_URL: '',
+  API_URL: 'https://script.google.com/macros/s/AKfycbz8CJC8-NkHkoqA2_l39ZST_65t2WRx3F0bT6_oZJ20rso2rz3Z16iAuDDuPFE0kUtr8Q/exec',
+
+  // Nhạc nền: phát lặp lại liên tục. Để trống '' nếu không muốn có nhạc.
+  MUSIC_URL: 'music.mp3',
 
   // Tiêu đề hiện ở màn hình đầu và trên thanh trên cùng
   TITLE: 'Mình đi đâu trước?',

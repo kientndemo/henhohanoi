@@ -8,7 +8,8 @@
     TITLE: 'Mình đi đâu trước?',
     INTRO: 'Có {n} chỗ đang chờ. Lướt xem từng chỗ, chọn thứ tự rồi bấm Lưu hết nha.',
     THANK_YOU: 'Cảm ơn bé iu đã chọn nha',
-    MAP_CITY: 'Hà Nội'
+    MAP_CITY: 'Hà Nội',
+    MUSIC_URL: ''
   }, window.APP_CONFIG || {});
 
   var API = String(CFG.API_URL || '').trim();
@@ -663,6 +664,72 @@
     });
   }
 
+  /* ================= Nhạc nền ================= */
+  // Trình duyệt điện thoại không cho tự phát nhạc có tiếng khi chưa chạm vào trang,
+  // nên: thử phát ngay khi mở, nếu bị chặn thì phát ở lần chạm đầu tiên.
+  // Người xem tắt nhạc bằng nút ♪ thì không tự bật lại (nhớ cả khi mở lại web).
+
+  var MUSIC_OFF_KEY = 'didautruoc:music-off';
+
+  function initMusic() {
+    var bgm = $('bgm');
+    var btn = $('musicBtn');
+    var src = String(CFG.MUSIC_URL || '').trim();
+    if (!bgm || !btn || !src) return;
+
+    bgm.src = src;
+    bgm.loop = true;
+    btn.hidden = false;
+
+    function userOff() {
+      try { return localStorage.getItem(MUSIC_OFF_KEY) === '1'; } catch (e) { return false; }
+    }
+    function setUserOff(off) {
+      try {
+        if (off) localStorage.setItem(MUSIC_OFF_KEY, '1');
+        else localStorage.removeItem(MUSIC_OFF_KEY);
+      } catch (e) {}
+    }
+    function play() {
+      if (userOff() || !bgm.paused) return;
+      var p = bgm.play();
+      if (p && p.catch) p.catch(function () {}); // bị chặn: chờ lần chạm sau
+    }
+    function sync() {
+      var on = !bgm.paused;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Tắt nhạc' : 'Bật nhạc');
+    }
+
+    bgm.addEventListener('play', sync);
+    bgm.addEventListener('pause', sync);
+
+    // Mỗi lần chạm/bấm: nếu nhạc đang dừng (do bị chặn, hoặc do chuyển app) thì phát tiếp
+    function onGesture(e) {
+      if (e.target && e.target.closest && e.target.closest('#musicBtn')) return;
+      play();
+    }
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (type) {
+      document.addEventListener(type, onGesture, true);
+    });
+
+    btn.addEventListener('click', function () {
+      if (bgm.paused) { setUserOff(false); play(); }
+      else { setUserOff(true); bgm.pause(); }
+    });
+
+    // Ra khỏi web (khoá máy, chuyển app) thì dừng; quay lại thì phát tiếp
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (!bgm.paused) { bgm.pause(); bgm.dataset.resume = '1'; } }
+      else if (bgm.dataset.resume) { delete bgm.dataset.resume; play(); }
+    });
+
+    sync();
+    play();
+  }
+
   bind();
+  initMusic();
   start();
 })();

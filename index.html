@@ -47,7 +47,12 @@
       <header class="topbar">
         <div class="topbar-row">
           <p class="topbar-title" id="topTitle">Mình đi đâu trước?</p>
-          <button class="btn btn-lacquer btn-small" id="saveBtn" type="button">Lưu hết</button>
+          <div class="topbar-actions">
+            <button class="music-btn" id="musicBtn" type="button" aria-label="Bật nhạc" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="music-slash" d="M3 3l18 18"/></svg>
+            </button>
+            <button class="btn btn-lacquer btn-small" id="saveBtn" type="button">Lưu hết</button>
+          </div>
         </div>
         <nav class="segments" id="segments" aria-label="Chọn địa điểm"></nav>
         <div class="topbar-meta">
@@ -133,6 +138,8 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
+
+  <audio id="bgm" loop preload="none" playsinline></audio>
 
   <script src="config.js"></script>
   <script src="demo-data.js"></script>

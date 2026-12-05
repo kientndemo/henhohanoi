@@ -97,6 +97,7 @@ Mẹo trên iPhone: mở link bằng **Safari** → nút **Chia sẻ** → **Th�
 | Thêm/sửa/xóa địa điểm, mô tả | Sửa trực tiếp trong tab `DiaDiem` của Google Sheet, rồi tải lại web. Không cần đụng GitHub. |
 | Đổi ảnh | Dán link ảnh `https://…` vào cột **Hình ảnh**, hoặc link Google Drive (chia sẻ "Bất kỳ ai có đường liên kết"), hoặc tải ảnh lên thư mục `images/` trên GitHub rồi ghi `images/ten-anh.jpg`. |
 | Nhiều ảnh cho một chỗ | Mỗi link một dòng trong ô (Alt+Enter) hoặc ngăn cách bằng `|`. Trên web chạm vào ảnh để chuyển ảnh. |
+| Đổi nhạc nền | Thay file `music.mp3` (giữ nguyên tên), hoặc sửa `MUSIC_URL` trong `config.js`. Để `MUSIC_URL: ''` thì tắt hẳn nhạc. Điện thoại không cho tự phát nhạc trước khi chạm vào trang, nên nhạc bắt đầu khi bé bấm "Bắt đầu xem". |
 | Xem bé đã chọn gì | Cột **Thứ hạng** trong tab `DiaDiem`; mỗi lần lưu có thêm một dòng ở tab `LichSu`. |
 | Cho bé chọn lại từ đầu | Xóa trắng cột **Thứ hạng** trong Sheet. |
 | Sửa code `Code.gs` | Sau khi sửa: **Triển khai** → **Quản lý các lần triển khai** → ✏️ → Phiên bản: **Phiên bản mới** → **Triển khai**. Link `/exec` giữ nguyên. |
